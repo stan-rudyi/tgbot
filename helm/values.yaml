@@ -1,0 +1,56 @@
+# The bot uses Telegram long polling: only ONE instance may run per token,
+# otherwise Telegram returns "409 Conflict". Do not scale beyond 1 replica.
+replicaCount: 1
+
+image:
+  registry: "ghcr.io"
+  repository: "stan-rudyi/tgbot"
+  tag: "v1.0.0-<sha7>"   # updated by CI
+  os: linux
+  arch: amd64
+  pullPolicy: IfNotPresent
+
+# Needed if the ghcr.io package is private, e.g. [{ name: ghcr-pull }]
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+# Name of an existing Secret with the key TELE_TOKEN:
+#   kubectl create secret generic tgbot-secret --from-literal=TELE_TOKEN=<token>
+existingSecret: tgbot-secret
+
+# Extra plain env vars, e.g. [{ name: FOO, value: bar }]
+env: []
+
+serviceAccount:
+  create: true
+  automount: false
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: [ALL]
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    memory: 128Mi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

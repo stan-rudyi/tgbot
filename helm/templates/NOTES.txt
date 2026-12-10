@@ -1,0 +1,7 @@
+tgbot deployed as {{ include "tgbot.fullname" . }}.
+
+The bot uses long polling and exposes no HTTP port. Check it with:
+  kubectl --namespace {{ .Release.Namespace }} logs -l "app.kubernetes.io/instance={{ .Release.Name }}" -f
+
+Make sure the Secret "{{ .Values.existingSecret }}" with key TELE_TOKEN exists:
+  kubectl --namespace {{ .Release.Namespace }} create secret generic {{ .Values.existingSecret }} --from-literal=TELE_TOKEN=<token>
