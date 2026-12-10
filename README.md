@@ -1,6 +1,6 @@
 # tgbot
 
-Simple Telegram bot in Go (cobra + telebot v4), deployed to Kubernetes via Helm + ArgoCD.
+Simple Telegram bot in Go (cobra + telebot v4), deployed to Kubernetes via Helm + ArgoCD
 
 ## Run locally
 
