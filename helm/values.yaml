@@ -4,7 +4,7 @@ replicaCount: 1
 image:
   registry: "ghcr.io"
   repository: "stan-rudyi/tgbot"
-  tag: "v0.0.0-dc607b4" # updated by CI
+  tag: "v1.0.0-4405f29" # updated by CI
   os: linux
   arch: amd64
   pullPolicy: IfNotPresent
