@@ -2,11 +2,9 @@
 # otherwise Telegram returns "409 Conflict". Do not scale beyond 1 replica.
 replicaCount: 1
 image:
-  registry: "ghcr.io"
-  repository: "stan-rudyi/tgbot"
+  registry: ghcr.io
+  repository: stan-rudyi/tgbot
   tag: "v0.0.0-dc607b4" # updated by CI
-  os: linux
-  arch: amd64
   pullPolicy: IfNotPresent
 # Needed if the ghcr.io package is private, e.g. [{ name: ghcr-pull }]
 imagePullSecrets: []

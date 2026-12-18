@@ -1,0 +1,26 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: tgbot
+  namespace: tgbot
+spec:
+  interval: 5m
+
+  releaseName: tgbot
+  targetNamespace: tgbot
+  storageNamespace: tgbot
+
+  chart:
+    spec:
+      chart: ./helm
+      sourceRef:
+        kind: GitRepository
+        name: flux-system
+        namespace: flux-system
+      reconcileStrategy: Revision
+
+  install:
+    createNamespace: true
+
+  upgrade:
+    cleanupOnFail: true

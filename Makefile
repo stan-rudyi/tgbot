@@ -9,7 +9,7 @@ HELM_VERSION ?= $(shell git describe --tags --abbrev=0 2>/dev/null || echo v0.0.
 VERSION      ?= $(HELM_VERSION)-$(shell git rev-parse --short=7 HEAD)
 TARGETOS     ?= linux
 TARGETARCH   ?= amd64
-IMAGE        := $(REGISTRY)/$(REPOSITORY)/$(APP):$(VERSION)-$(TARGETOS)-$(TARGETARCH)
+IMAGE        := $(REGISTRY)/$(REPOSITORY)/$(APP):$(VERSION)
 
 # Print the version (used by CI so tag logic lives in one place)
 version:
@@ -27,7 +27,7 @@ build: format
 	  -ldflags "-s -w -X github.com/$(REPOSITORY)/$(APP)/cmd.appVersion=$(VERSION)"
 
 image:
-	docker build . -t $(IMAGE) \
+	docker build --platform $(TARGETOS)/$(TARGETARCH) . -t $(IMAGE) \
 	  --build-arg TARGETOS=$(TARGETOS) \
 	  --build-arg TARGETARCH=$(TARGETARCH) \
 	  --build-arg VERSION=$(VERSION)
