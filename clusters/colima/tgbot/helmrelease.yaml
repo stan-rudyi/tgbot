@@ -20,9 +20,9 @@ spec:
       reconcileStrategy: Revision
 
   install:
-  createNamespace: true
-  remediation:
-    retries: 3
+    createNamespace: true
+    remediation:
+      retries: 3
 
   upgrade:
     cleanupOnFail: true
