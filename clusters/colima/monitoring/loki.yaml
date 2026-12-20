@@ -116,6 +116,3 @@ spec:
 
     test:
       enabled: false
-
-    minio:
-      enabled: false
