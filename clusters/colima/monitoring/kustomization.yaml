@@ -6,3 +6,6 @@ resources:
   - sources.yaml
   - cert-manager.yaml
   - otel-operator.yaml
+  - prometheus.yaml
+  - loki.yaml
+  - tempo.yaml
