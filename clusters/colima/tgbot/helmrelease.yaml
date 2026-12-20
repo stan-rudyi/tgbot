@@ -26,3 +26,20 @@ spec:
 
   upgrade:
     cleanupOnFail: true
+  values:
+    env:
+      - name: OTEL_EXPORTER_OTLP_ENDPOINT
+        value: "http://otel-collector.monitoring.svc.cluster.local:4317"
+
+      - name: OTEL_EXPORTER_OTLP_INSECURE
+        value: "true"
+
+      - name: DEPLOYMENT_ENVIRONMENT
+        value: "dev"
+
+    resources:
+      requests:
+        cpu: 20m
+        memory: 64Mi
+      limits:
+        memory: 192Mi
