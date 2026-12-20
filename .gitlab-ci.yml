@@ -1,0 +1,181 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+
+stages:
+  - test
+  - build
+  - docker
+  - publish
+  - helm
+
+variables:
+  APP_NAME: "tgbot"
+  APP_VERSION:
+    value: "1.0.0"
+    description: "Application version"
+
+  OS:
+    value: "all"
+    options:
+      - all
+      - linux
+      - darwin
+      - windows
+    description: "Target operating system"
+
+  ARCH:
+    value: "all"
+    options:
+      - all
+      - amd64
+      - arm64
+    description: "Target architecture"
+
+  SKIP_TESTS:
+    value: "false"
+    options:
+      - "false"
+      - "true"
+    description: "Skip tests"
+
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_TLS_CERTDIR: ""
+
+default:
+  interruptible: true
+
+# ----------------------------------------
+# TEST
+# ----------------------------------------
+
+test:
+  stage: test
+
+  image: golang:1.27
+
+  script:
+    - go version
+    - go vet ./...
+    - go test -v ./...
+
+  rules:
+    - if: '$SKIP_TESTS == "true"'
+      when: never
+    - when: on_success
+
+# ----------------------------------------
+# BUILD
+# ----------------------------------------
+
+build:
+  stage: build
+
+  image: golang:1.27
+
+  script:
+    - mkdir -p build
+
+    - |
+      if [ "$OS" = "all" ]; then
+        OS_LIST="linux darwin windows"
+      else
+        OS_LIST="$OS"
+      fi
+
+      if [ "$ARCH" = "all" ]; then
+        ARCH_LIST="amd64 arm64"
+      else
+        ARCH_LIST="$ARCH"
+      fi
+
+      for os in $OS_LIST; do
+        for arch in $ARCH_LIST; do
+
+          extension=""
+          if [ "$os" = "windows" ]; then
+            extension=".exe"
+          fi
+
+          output="build/${APP_NAME}_${os}_${arch}${extension}"
+
+          echo "Building ${os}/${arch}"
+
+          CGO_ENABLED=0 \
+          GOOS="$os" \
+          GOARCH="$arch" \
+          go build \
+            -trimpath \
+            -ldflags "-s -w -X github.com/stan-rudyi/tgbot/cmd.appVersion=${APP_VERSION}" \
+            -o "$output" .
+
+        done
+      done
+
+    - ls -lh build/
+
+  artifacts:
+    name: "${APP_NAME}-${CI_COMMIT_SHORT_SHA}"
+    paths:
+      - build/
+    expire_in: 7 days
+
+  timeout: 30 minutes
+
+# ----------------------------------------
+# DOCKER BUILD & PUBLISH
+# ----------------------------------------
+
+docker-build:
+  stage: docker
+
+  image: docker:27-cli
+
+  services:
+    - name: docker:27-dind
+      alias: docker
+
+  before_script:
+    - docker info
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" -u "$CI_REGISTRY_USER" --password-stdin
+    - docker buildx create --use --name multiarch-builder
+    - docker buildx inspect --bootstrap
+
+  script:
+    - |
+      docker buildx build \
+        --platform linux/amd64,linux/arm64 \
+        --build-arg VERSION="$APP_VERSION" \
+        --tag "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" \
+        --push \
+        .
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+
+# ----------------------------------------
+# HELM PACKAGE
+# ----------------------------------------
+
+helm-package:
+  stage: helm
+
+  image:
+    name: alpine/helm:3.17.0
+    entrypoint: [""]
+
+  script:
+    - helm lint helm/
+    - helm package helm/ --version "${APP_VERSION}" --app-version "${APP_VERSION}"
+
+  artifacts:
+    paths:
+      - "*.tgz"
+    expire_in: 7 days
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
