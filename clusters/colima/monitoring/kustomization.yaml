@@ -9,3 +9,6 @@ resources:
   - prometheus.yaml
   - loki.yaml
   - tempo.yaml
+  - collector-sync.yaml
+  - fluent-bit.yaml
+  - grafana.yaml
