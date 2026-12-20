@@ -2,7 +2,7 @@ name: TGBOT-CICD
 
 on:
   push:
-    branches: [main]
+    branches: [main, monitoring]
 
 permissions:
   contents: write
