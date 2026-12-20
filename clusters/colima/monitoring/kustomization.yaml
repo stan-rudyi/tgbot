@@ -12,3 +12,11 @@ resources:
   - collector-sync.yaml
   - fluent-bit.yaml
   - grafana.yaml
+
+configMapGenerator:
+  - name: tgbot-dashboard
+    namespace: monitoring
+    files:
+      - dashboards/tgbot.json
+    options:
+      disableNameSuffixHash: true

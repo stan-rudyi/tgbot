@@ -108,3 +108,21 @@ spec:
 
       datasources:
         enabled: false
+
+    dashboardProviders:
+      dashboardproviders.yaml:
+        apiVersion: 1
+        providers:
+          - name: default
+            orgId: 1
+            folder: TGBOT
+            type: file
+            disableDeletion: false
+            editable: false
+            updateIntervalSeconds: 30
+            allowUiUpdates: false
+            options:
+              path: /var/lib/grafana/dashboards/default
+
+    dashboardsConfigMaps:
+      default: tgbot-dashboard
