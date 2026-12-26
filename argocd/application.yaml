@@ -8,8 +8,8 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/stan-rudyi/tgbot.git
-    targetRevision: develop
+    repoURL: https://github.com/stan-rudyi/cloud-native-devops.git
+    targetRevision: main
     path: helm
     helm:
       valueFiles:

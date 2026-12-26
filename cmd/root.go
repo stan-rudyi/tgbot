@@ -8,7 +8,7 @@ import (
 
 // appVersion is overridden at build time:
 //
-//	-ldflags "-X github.com/stan-rudyi/tgbot/cmd.appVersion=<version>"
+//	-ldflags "-X github.com/stan-rudyi/cloud-native-devops/cmd.appVersion=<version>"
 var appVersion = "dev"
 
 var rootCmd = &cobra.Command{

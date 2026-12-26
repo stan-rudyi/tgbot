@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/spf13/cobra"
-	"github.com/stan-rudyi/tgbot/internal/telemetry"
+	"github.com/stan-rudyi/cloud-native-devops/internal/telemetry"
 	tele "gopkg.in/telebot.v4"
 )
 

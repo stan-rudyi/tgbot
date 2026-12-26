@@ -3,7 +3,7 @@ output "flux_namespace" {
 }
 
 output "flux_git_repository" {
-  value = "https://github.com/stan-rudyi/tgbot"
+  value = "https://github.com/stan-rudyi/cloud-native-devops"
 }
 
 output "flux_cluster_path" {

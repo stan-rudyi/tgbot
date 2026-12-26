@@ -16,7 +16,7 @@ provider "flux" {
   }
 
   git = {
-    url    = "ssh://git@github.com/stan-rudyi/tgbot.git"
+    url    = "ssh://git@github.com/stan-rudyi/cloud-native-devops.git"
     branch = "main"
 
     ssh = {

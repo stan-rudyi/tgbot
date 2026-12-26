@@ -8,7 +8,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
     go build -trimpath \
-      -ldflags "-s -w -X github.com/stan-rudyi/tgbot/cmd.appVersion=${VERSION}" \
+      -ldflags "-s -w -X github.com/stan-rudyi/cloud-native-devops/cmd.appVersion=${VERSION}" \
       -o /tgbot .
 
 FROM gcr.io/distroless/static-debian12:nonroot

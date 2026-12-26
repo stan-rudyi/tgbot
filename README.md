@@ -1,8 +1,13 @@
-# Telegram Bot — Kubernetes, CI/CD, GitOps & Observability
+# Cloud Native DevOps — Kubernetes, CI/CD, GitOps & Observability
 
-A Telegram bot written in Go using Cobra and Telebot v4, developed as an end-to-end DevOps project. The repository demonstrates containerization, automated CI/CD, multi-platform image builds, Kubernetes deployments with Helm, GitOps with ArgoCD and FluxCD, Terraform-managed Flux bootstrap, and a complete observability stack.
+A hands-on Cloud Native DevOps project demonstrating the complete application lifecycle, from development and containerization to automated CI/CD, Kubernetes orchestration, Infrastructure as Code, GitOps, and end-to-end observability.
 
-The observability implementation targets the **Principal (20-point) assignment level**: application metrics, centralized application and node logs, distributed tracing, W3C trace context propagation, and a Grafana dashboard managed as code.
+A Go-based Telegram bot, built with Cobra and Telebot v4, serves as a demonstration application for implementing and validating modern DevOps practices.
+
+The project integrates multi-platform Docker builds, GitHub Actions, Helm, Terraform, ArgoCD, FluxCD, and a comprehensive observability stack powered by OpenTelemetry, Prometheus, Fluent Bit, Grafana Loki, Tempo, and Grafana.
+
+The observability implementation includes application metrics, centralized application and node logs, distributed tracing, W3C trace context propagation, and Grafana Dashboard as Code.
+
 
 ## Demo
 
@@ -177,8 +182,8 @@ The bot supports `/start`, `/help`, `/button`, inline button callbacks, and plai
 Clone the repository and run the application locally:
 
 ```bash
-git clone https://github.com/stan-rudyi/tgbot.git
-cd tgbot
+git clone https://github.com/stan-rudyi/cloud-native-devops.git
+cd cloud-native-devops
 
 printf 'Enter Telegram Bot Token: '
 read -rs TELE_TOKEN
@@ -231,7 +236,7 @@ The workflow is defined in [`.github/workflows/cicd.yaml`](.github/workflows/cic
 5. Configure QEMU and Docker Buildx.
 6. Build and push `linux/amd64` and `linux/arm64` images.
 
-Images are published to `ghcr.io/stan-rudyi/tgbot`.
+Images are published to `ghcr.io/stan-rudyi/cloud-native-devops`.
 
 ### Continuous Deployment
 

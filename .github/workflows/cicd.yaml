@@ -1,4 +1,4 @@
-name: TGBOT-CICD
+name: Cloud Native DevOps CI/CD
 
 on:
   push:
@@ -14,7 +14,7 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: stan-rudyi/tgbot
+  IMAGE_NAME: ${{ github.repository }}
 
 jobs:
   ci:
@@ -58,7 +58,7 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ghcr.io/stan-rudyi/tgbot:${{ steps.version.outputs.version }}
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.version.outputs.version }}
           build-args: |
             VERSION=${{ steps.version.outputs.version }}
 
@@ -73,10 +73,11 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Update Helm image tag
+      - name: Update Helm image repository and tag
         run: |
           VERSION=$(make -s version)
 
+          yq -i '.image.repository = strenv(IMAGE_NAME)' helm/values.yaml
           yq -i '.image.tag = "'"$VERSION"'"' helm/values.yaml
 
           git config user.name "github-actions"

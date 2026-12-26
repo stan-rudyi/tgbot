@@ -108,7 +108,7 @@ build:
           GOARCH="$arch" \
           go build \
             -trimpath \
-            -ldflags "-s -w -X github.com/stan-rudyi/tgbot/cmd.appVersion=${APP_VERSION}" \
+            -ldflags "-s -w -X github.com/stan-rudyi/cloud-native-devops/cmd.appVersion=${APP_VERSION}" \
             -o "$output" .
 
         done

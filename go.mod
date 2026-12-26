@@ -1,4 +1,4 @@
-module github.com/stan-rudyi/tgbot
+module github.com/stan-rudyi/cloud-native-devops
 
 go 1.27.4
 
