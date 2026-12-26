@@ -3,8 +3,8 @@
 replicaCount: 1
 image:
   registry: ghcr.io
-  repository: stan-rudyi/tgbot
-  tag: "v1.0.0-7b49ab8" # updated by CI
+  repository: stan-rudyi/cloud-native-devops
+  tag: "v1.0.0-b635757" # updated by CI
   pullPolicy: IfNotPresent
 # Needed if the ghcr.io package is private, e.g. [{ name: ghcr-pull }]
 imagePullSecrets: []
